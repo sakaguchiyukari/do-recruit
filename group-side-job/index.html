@@ -314,11 +314,13 @@
 
   .p-hero__ribbon { inset: 0 -4%; }
 
-  /* 人物イラスト：背景画像で表示（縦横比を保って枠内の下中央に） */
+  /* 人物イラスト（SVG） */
   .p-hero__people {
     position: absolute;
     inset: 0;
-    background: url("https://do-link.jp/assets/mediadata/ifh2QNH7dzmrsgn3Ukjcv1tVASYZbaKX") center bottom / contain no-repeat;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
   }
 
   /* ====================
@@ -699,6 +701,13 @@
        SVG部品（<use href="#id"> で呼び出し）
   ==================== -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <linearGradient id="grad-brand" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#5bb4e5"/>
+        <stop offset="1" stop-color="#ec5a9f"/>
+      </linearGradient>
+    </defs>
+
     <!-- リボン -->
     <symbol id="ribbon" viewBox="0 0 1200 400" preserveAspectRatio="none">
       <g fill="none" stroke-linecap="round">
@@ -749,12 +758,72 @@
         </div>
       </div>
 
-      <!-- イラスト（リボン＋人物画像） -->
+      <!-- イラスト（リボン＋人物） -->
       <div class="p-hero__visual" aria-hidden="true">
         <div class="c-ribbon p-hero__ribbon">
           <svg><use href="#ribbon"/></svg>
         </div>
-        <div class="p-hero__people"></div>
+        <!-- viewBoxを上に40広げて旗が切れないようにしている -->
+        <svg class="p-hero__people" viewBox="0 -40 1200 440" preserveAspectRatio="xMidYMax meet">
+          <g stroke-linecap="round">
+            <!-- 人物1 -->
+            <g transform="translate(150 270)">
+              <path d="M-6 0l-10 46M8 0l14 44" stroke="#26282c" stroke-width="8"/>
+              <path d="M-18-60h36l8 62h-52z" fill="#ec5a9f"/>
+              <path d="M14-52l40-14M-14-50l-20 30" stroke="#ec5a9f" stroke-width="9"/>
+              <circle cy="-76" r="15" fill="#f6d5c3"/>
+              <path d="M-15-80a15 15 0 0 1 30-2q-14-4-30 2z" fill="#26282c"/>
+            </g>
+
+            <!-- 人物2 -->
+            <g transform="translate(330 215) rotate(-6)">
+              <path d="M-8 0l-20 30M8 0l24 22" stroke="#2f8fcf" stroke-width="8"/>
+              <path d="M-16-56h32l6 58h-44z" fill="#f7c548"/>
+              <path d="M-14-50l-26-30M14-50l28-30" stroke="#f7c548" stroke-width="9"/>
+              <circle cy="-72" r="14" fill="#f6d5c3"/>
+              <path d="M-14-76a14 14 0 0 1 28 0l-4-6-10 4-10-4z" fill="#26282c"/>
+            </g>
+
+            <!-- 人物3 -->
+            <g transform="translate(520 245) rotate(8)">
+              <path d="M-6 0l-24 34M6 0l18 40" stroke="#26282c" stroke-width="8"/>
+              <path d="M-16-56h32l6 58h-44z" fill="#5bb4e5"/>
+              <path d="M-14-48l-30 10M14-50l26-20" stroke="#5bb4e5" stroke-width="9"/>
+              <circle cy="-72" r="14" fill="#f6d5c3"/>
+              <path d="M-14-74a14 14 0 0 1 28-2q4 10-2 14q-2-12-26-12z" fill="#c9378b"/>
+            </g>
+
+            <!-- 人物4 -->
+            <g transform="translate(720 205) rotate(-4)">
+              <path d="M-6 0l-8 44M8 0l18 38" stroke="#c9378b" stroke-width="8"/>
+              <path d="M-17-58h34l7 60h-48z" fill="#f39a4a"/>
+              <path d="M-14-50l-24 26M14-52l18-40" stroke="#f39a4a" stroke-width="9"/>
+              <circle cy="-74" r="14" fill="#f6d5c3"/>
+              <path d="M-14-78a14 14 0 0 1 28 0z" fill="#26282c"/>
+            </g>
+
+            <!-- 人物5（旗） -->
+            <g transform="translate(960 150) rotate(-10)">
+              <path d="M28-150v150" stroke="#26282c" stroke-width="5"/>
+              <path d="M30-150q40 6 70-4q-8 26 2 48q-34 10-72 2z" fill="#fff" stroke="#26282c" stroke-width="3"/>
+              <rect x="48" y="-136" width="22" height="22" rx="6" fill="none" stroke="url(#grad-brand)" stroke-width="5"/>
+              <path d="M-6 0l-22 30M8 0l22 32" stroke="#2f8fcf" stroke-width="8"/>
+              <path d="M-17-58h34l7 60h-48z" fill="#ec5a9f"/>
+              <path d="M14-50l14-50M-14-50l-28 10" stroke="#ec5a9f" stroke-width="9"/>
+              <circle cy="-74" r="14" fill="#f6d5c3"/>
+              <path d="M-14-76a14 14 0 0 1 28 0l-6-4-8 4-8-4z" fill="#26282c"/>
+            </g>
+          </g>
+
+          <!-- 紙吹雪 -->
+          <g opacity="0.85">
+            <circle cx="250" cy="120" r="4" fill="#c9378b"/>
+            <circle cx="420" cy="80" r="6" fill="#f7c548"/>
+            <circle cx="860" cy="60" r="5" fill="#5bb4e5"/>
+            <rect x="620" y="70" width="12" height="5" rx="2" fill="#ec5a9f" transform="rotate(30 626 72)"/>
+            <rect x="1080" y="110" width="12" height="5" rx="2" fill="#f7c548" transform="rotate(-20 1086 112)"/>
+          </g>
+        </svg>
       </div>
     </section>
 
