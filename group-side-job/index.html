@@ -1,19 +1,15 @@
-<!DOCTYPE html>
-<html lang="ja">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>グループ内副業｜副業でつながる仲間の輪</title>
-  <meta name="description" content="本業を続けながら、グループ内の別会社の業務に携われる「グループ内副業」のご案内です。">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap" rel="stylesheet">
+<!-- ==================================================
+     グループ内副業ページ（HTMLブロック用）
+     ・CSSはすべて .sjd の中だけに効く
+     ・JSが削除されても内容は表示される
+================================================== -->
+<style>
+  @import url("https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap");
 
-  <style>
   /* ====================
-     1. 変数
+     1. 変数（.sjd の中だけで有効）
   ==================== */
-  :root {
+  .sjd {
     /* カラー */
     --c-ink: #26282c;
     --c-ink-sub: #5d626b;
@@ -65,11 +61,9 @@
   /* ====================
      2. ベース
   ==================== */
-  *, *::before, *::after { box-sizing: border-box; }
+  .sjd, .sjd *, .sjd *::before, .sjd *::after { box-sizing: border-box; }
 
-  html { scroll-behavior: smooth; }
-
-  body {
+  .sjd {
     margin: 0;
     padding-bottom: calc(80px + env(safe-area-inset-bottom)); /* SP固定CTA分 */
     font-family: var(--ff-base);
@@ -78,43 +72,57 @@
     color: var(--c-ink);
     background: var(--c-bg);
     font-feature-settings: "palt";
-    overflow-x: hidden;
-    overflow-x: clip;
   }
 
-  h1, h2, h3, p, ul, ol { margin: 0; }
-  ul, ol { padding: 0; list-style: none; }
-  svg { display: block; max-width: 100%; }
-  a { color: inherit; text-decoration: none; }
+  /* ヒーローを画面幅いっぱいにしたときの横スクロール防止（サイト全体に適用） */
+  body { overflow-x: clip; }
 
-  :focus-visible {
+  /* サイト側の見出し・リスト装飾を打ち消す */
+  .sjd :is(h1, h2, h3, p, ul, ol, li) {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    box-shadow: none;
+    color: inherit;
+    font-family: inherit;
+    letter-spacing: inherit;
+  }
+
+  .sjd :is(h1, h2, h3, li)::before,
+  .sjd :is(h1, h2, h3, li)::after { content: none; }
+  .sjd ul, .sjd ol { padding: 0; list-style: none; }
+  .sjd svg { display: block; max-width: 100%; }
+  .sjd a { color: inherit; text-decoration: none; }
+
+  .sjd :focus-visible {
     outline: 3px solid var(--c-sky);
     outline-offset: 3px;
   }
 
-  .u-pc { display: none; }
+  .sjd .u-pc { display: none; }
 
   /* ====================
      3. レイアウト
   ==================== */
-  .l-container {
+  .sjd .l-container {
     width: min(100% - var(--gutter) * 2, var(--w-content));
     margin-inline: auto;
   }
 
-  .l-container--narrow {
+  .sjd .l-container--narrow {
     width: min(100% - var(--gutter) * 2, var(--w-narrow));
   }
 
-  .l-section { padding-top: var(--sp-section); }
-  .l-section:last-of-type { padding-bottom: var(--sp-section); }
+  .sjd .l-section { padding-top: var(--sp-section); }
+  .sjd .l-section:last-of-type { padding-bottom: var(--sp-section); }
 
   /* ====================
      4. 共通パーツ
   ==================== */
 
   /* ---------- ボタン ---------- */
-  .c-button {
+  .sjd .c-button {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -131,54 +139,54 @@
     transition: transform var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
   }
 
-  .c-button:hover {
+  .sjd .c-button:hover {
     transform: translateY(-2px);
     box-shadow: 0 16px 30px -12px rgb(236 90 159 / 0.7);
   }
 
-  .c-button__icon {
+  .sjd .c-button__icon {
     width: 1.1em;
     height: 1.1em;
     transition: transform var(--dur) var(--ease);
   }
 
-  .c-button:hover .c-button__icon { transform: translateX(4px); }
+  .sjd .c-button:hover .c-button__icon { transform: translateX(4px); }
 
-  .c-button--lg {
+  .sjd .c-button--lg {
     min-height: 56px;
     padding-inline: 2.2em;
     font-size: var(--fs-base);
   }
 
-  .c-button--block { width: 100%; }
+  .sjd .c-button--block { width: 100%; }
 
   /* 白抜きボタン（カード内の補助ボタン） */
-  .c-button--outline {
+  .sjd .c-button--outline {
     color: var(--c-sky-deep);
     background: var(--c-white);
     border: 1.5px solid var(--c-sky);
     box-shadow: none;
   }
 
-  .c-button--outline:hover {
+  .sjd .c-button--outline:hover {
     background: var(--c-sky-pale);
     box-shadow: none;
   }
 
   /* ---------- リボン（SVG） ---------- */
-  .c-ribbon {
+  .sjd .c-ribbon {
     position: absolute;
     z-index: 0;
     pointer-events: none;
   }
 
-  .c-ribbon svg {
+  .sjd .c-ribbon svg {
     width: 100%;
     height: 100%;
   }
 
   /* ---------- 見出しバナー（矢羽型） ---------- */
-  .c-banner {
+  .sjd .c-banner {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -190,14 +198,14 @@
     clip-path: polygon(0 0, calc(100% - 26px) 0, 100% 50%, calc(100% - 26px) 100%, 0 100%);
   }
 
-  .c-banner__num {
+  .sjd .c-banner__num {
     font-family: var(--ff-en);
     font-size: var(--fs-sm);
     font-weight: 700;
     opacity: 0.85;
   }
 
-  .c-banner__title {
+  .sjd .c-banner__title {
     font-size: var(--fs-h2);
     font-weight: 900;
     line-height: 1.3;
@@ -205,7 +213,7 @@
   }
 
   /* ---------- パネル（スライド風の白枠） ---------- */
-  .c-panel {
+  .sjd .c-panel {
     padding: var(--sp-xl) clamp(1rem, 0.4rem + 3vw, 3.5rem);
     background: var(--c-white);
     border-radius: var(--radius-lg);
@@ -213,19 +221,19 @@
   }
 
   /* ---------- 本文 ---------- */
-  .c-text {
+  .sjd .c-text {
     max-width: 44em;
     margin: var(--sp-lg) auto 0;
     color: var(--c-ink-sub);
   }
 
-  .c-text strong {
+  .sjd .c-text strong {
     color: var(--c-ink);
     background: linear-gradient(transparent 62%, rgb(247 197 72 / 0.55) 62%);
   }
 
   /* ---------- カード ---------- */
-  .c-card {
+  .sjd .c-card {
     padding: var(--sp-md);
     background: var(--c-white);
     border: 1px solid var(--c-line);
@@ -233,23 +241,23 @@
   }
 
   /* ホバーで浮くカード（01 のみ使用） */
-  .c-card--hover {
+  .sjd .c-card--hover {
     transition: transform var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
   }
 
-  .c-card--hover:hover {
+  .sjd .c-card--hover:hover {
     transform: translateY(-4px);
     border-color: transparent;
     box-shadow: var(--shadow-hover);
   }
 
-  .c-card__title {
+  .sjd .c-card__title {
     font-size: var(--fs-h3);
     font-weight: 900;
     line-height: 1.5;
   }
 
-  .c-card__text {
+  .sjd .c-card__text {
     margin-top: 0.6rem;
     font-size: var(--fs-sm);
     color: var(--c-ink-sub);
@@ -258,7 +266,7 @@
   /* ====================
      5. ヒーロー
   ==================== */
-  .p-hero {
+  .sjd .p-hero {
     position: relative;
     width: 100vw;
     margin-inline: calc(50% - 50vw); /* 親の幅を超えて画面いっぱいに */
@@ -269,12 +277,12 @@
       var(--c-white);
   }
 
-  .p-hero__inner {
+  .sjd .p-hero__inner {
     position: relative;
     z-index: 2;
   }
 
-  .p-hero__en {
+  .sjd .p-hero__en {
     font-family: var(--ff-en);
     font-size: var(--fs-sm);
     font-weight: 700;
@@ -282,7 +290,7 @@
     color: var(--c-pink);
   }
 
-  .p-hero__title {
+  .sjd .p-hero__title {
     margin-top: 0.5rem;
     font-size: var(--fs-hero);
     font-weight: 900;
@@ -290,7 +298,7 @@
     letter-spacing: 0.06em;
   }
 
-  .p-hero__lead {
+  .sjd .p-hero__lead {
     display: grid;
     gap: 0.8em;
     max-width: 36em;
@@ -298,24 +306,24 @@
     color: var(--c-ink-sub);
   }
 
-  .p-hero__lead strong {
+  .sjd .p-hero__lead strong {
     font-size: var(--fs-lg);
     color: var(--c-ink);
   }
 
-  .p-hero__actions { margin-top: var(--sp-lg); }
+  .sjd .p-hero__actions { margin-top: var(--sp-lg); }
 
   /* イラスト領域：下に余白を取りリボンが切れないようにする */
-  .p-hero__visual {
+  .sjd .p-hero__visual {
     position: relative;
     height: clamp(240px, 26vw + 120px, 440px);
     margin-bottom: var(--sp-md);
   }
 
-  .p-hero__ribbon { inset: 0 -4%; }
+  .sjd .p-hero__ribbon { inset: 0 -4%; }
 
   /* 人物イラスト（SVG） */
-  .p-hero__people {
+  .sjd .p-hero__people {
     position: absolute;
     inset: 0;
     width: 100%;
@@ -326,13 +334,13 @@
   /* ====================
      6. 01 グループ内副業とは
   ==================== */
-  .p-about__worry {
+  .sjd .p-about__worry {
     margin-top: var(--sp-xl);
     text-align: center;
   }
 
   /* 吹き出し */
-  .p-about__voice {
+  .sjd .p-about__voice {
     position: relative;
     display: inline-block;
     padding: 0.9em 1.6em;
@@ -341,7 +349,7 @@
     border-radius: 24px;
   }
 
-  .p-about__voice::after {
+  .sjd .p-about__voice::after {
     content: "";
     position: absolute;
     bottom: -10px;
@@ -352,19 +360,19 @@
     translate: -50% 0;
   }
 
-  .p-about__answer {
+  .sjd .p-about__answer {
     margin-top: var(--sp-md);
     font-size: var(--fs-lg);
     font-weight: 900;
   }
 
-  .p-about__answer em {
+  .sjd .p-about__answer em {
     font-style: normal;
     color: var(--c-pink);
   }
 
   /* 折り返し時、端数の段は中央にそろえる */
-  .p-about__list {
+  .sjd .p-about__list {
     --cols: 1;
     display: flex;
     flex-wrap: wrap;
@@ -373,11 +381,11 @@
     margin-top: var(--sp-lg);
   }
 
-  .p-about__list > li {
+  .sjd .p-about__list > li {
     flex: 0 0 calc((100% - var(--sp-sm) * (var(--cols) - 1)) / var(--cols));
   }
 
-  .p-about__item {
+  .sjd .p-about__item {
     display: flex;
     align-items: center;
     gap: 0.9rem;
@@ -386,7 +394,7 @@
     line-height: 1.6;
   }
 
-  .p-about__check {
+  .sjd .p-about__check {
     flex-shrink: 0;
     display: grid;
     place-items: center;
@@ -398,14 +406,14 @@
     transition: transform var(--dur) var(--ease);
   }
 
-  .p-about__check svg {
+  .sjd .p-about__check svg {
     width: 20px;
     height: 20px;
   }
 
-  .c-card--hover:hover .p-about__check { transform: rotate(-10deg) scale(1.08); }
+  .sjd .c-card--hover:hover .p-about__check { transform: rotate(-10deg) scale(1.08); }
 
-  .p-about__closing {
+  .sjd .p-about__closing {
     margin-top: var(--sp-lg);
     font-size: var(--fs-lg);
     font-weight: 700;
@@ -416,7 +424,7 @@
      7. 02 応募の流れ
      SP：縦の軸 / PC：横3列＋上に軸
   ==================== */
-  .p-flow__list {
+  .sjd .p-flow__list {
     position: relative;
     display: grid;
     gap: var(--sp-lg);
@@ -425,7 +433,7 @@
   }
 
   /* 軸の線 */
-  .p-flow__list::before {
+  .sjd .p-flow__list::before {
     content: "";
     position: absolute;
     top: 0.5rem;
@@ -436,14 +444,14 @@
     border-radius: 3px;
   }
 
-  .p-flow__item {
+  .sjd .p-flow__item {
     position: relative;
     display: flex;
     flex-direction: column;
   }
 
   /* STEP番号 */
-  .p-flow__step {
+  .sjd .p-flow__step {
     position: relative;
     margin-bottom: 0.6rem;
     font-family: var(--ff-en);
@@ -453,7 +461,7 @@
     color: var(--c-sky-deep);
   }
 
-  .p-flow__step b {
+  .sjd .p-flow__step b {
     margin-left: 0.2em;
     font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
     font-weight: 800;
@@ -461,7 +469,7 @@
   }
 
   /* 軸上のドット */
-  .p-flow__step::before {
+  .sjd .p-flow__step::before {
     content: "";
     position: absolute;
     top: 50%;
@@ -474,29 +482,29 @@
     translate: 0 -50%;
   }
 
-  .p-flow__card {
+  .sjd .p-flow__card {
     flex-grow: 1;
     display: flex;
     flex-direction: column;
   }
 
-  .p-flow__card .c-card__title {
+  .sjd .p-flow__card .c-card__title {
     padding-left: 0.65rem;
     border-left: 4px solid var(--c-pink);
   }
 
   /* カード内ボタンは下端にそろえる */
-  .p-flow__card .c-button {
+  .sjd .p-flow__card .c-button {
     margin-top: auto;
     align-self: flex-start;
   }
 
-  .p-flow__card .c-card__text { margin-bottom: var(--sp-md); }
+  .sjd .p-flow__card .c-card__text { margin-bottom: var(--sp-md); }
 
   /* ====================
      8. 求人票一覧への導線
   ==================== */
-  .p-cta__box {
+  .sjd .p-cta__box {
     position: relative;
     display: grid;
     justify-items: center;
@@ -510,12 +518,12 @@
     box-shadow: var(--shadow-card);
   }
 
-  .p-cta__box > *:not(.c-ribbon) {
+  .sjd .p-cta__box > *:not(.c-ribbon) {
     position: relative;
     z-index: 1;
   }
 
-  .p-cta__en {
+  .sjd .p-cta__en {
     font-family: var(--ff-en);
     font-size: var(--fs-xs);
     font-weight: 700;
@@ -523,19 +531,19 @@
     color: var(--c-pink);
   }
 
-  .p-cta__title {
+  .sjd .p-cta__title {
     font-size: var(--fs-h2);
     font-weight: 900;
     line-height: 1.5;
     letter-spacing: 0.06em;
   }
 
-  .p-cta__text { color: var(--c-ink-sub); }
+  .sjd .p-cta__text { color: var(--c-ink-sub); }
 
-  .p-cta__box .c-button { margin-top: var(--sp-sm); }
+  .sjd .p-cta__box .c-button { margin-top: var(--sp-sm); }
 
   /* リボンを枠内に収める */
-  .p-cta__ribbon {
+  .sjd .p-cta__ribbon {
     right: -10%;
     bottom: 0.75rem;
     left: -10%;
@@ -545,20 +553,20 @@
   /* ====================
      9. 03 注意事項
   ==================== */
-  .p-notes__box {
+  .sjd .p-notes__box {
     margin-top: var(--sp-xl);
     padding: var(--sp-md) var(--sp-lg);
     background: var(--c-pink-pale);
     border-radius: var(--radius-md);
   }
 
-  .p-notes__title {
+  .sjd .p-notes__title {
     font-size: var(--fs-base);
     font-weight: 900;
     color: var(--c-magenta);
   }
 
-  .p-notes__list {
+  .sjd .p-notes__list {
     display: grid;
     gap: 0.5rem;
     margin-top: var(--sp-sm);
@@ -566,12 +574,12 @@
     color: var(--c-ink-sub);
   }
 
-  .p-notes__list li {
+  .sjd .p-notes__list li {
     position: relative;
     padding-left: 1.4em;
   }
 
-  .p-notes__list li::before {
+  .sjd .p-notes__list li::before {
     content: "";
     position: absolute;
     top: 0.75em;
@@ -584,7 +592,7 @@
   /* ====================
      10. SP固定CTA
   ==================== */
-  .p-fixed-cta {
+  .sjd .p-fixed-cta {
     position: fixed;
     right: 0;
     bottom: 0;
@@ -598,46 +606,52 @@
   }
 
   /* ====================
-     11. フェードイン（JS有効時のみ）
+     11. フェードイン（JS動作時のみ）
   ==================== */
-  @media (scripting: enabled) {
-    .js-fade {
-      opacity: 0;
-      translate: 0 24px;
-      transition: opacity 0.8s var(--ease), translate 0.8s var(--ease);
-      transition-delay: var(--delay, 0s);
-    }
+  /* JSが動いて .is-ready が付いたときだけ隠す（JSが消されても表示される） */
+  .sjd.is-ready .js-fade {
+    opacity: 0;
+    translate: 0 24px;
+    transition: opacity 0.8s var(--ease), translate 0.8s var(--ease);
+    transition-delay: var(--delay, 0s);
+  }
 
-    .js-fade.is-visible {
-      opacity: 1;
-      translate: 0 0;
-    }
+  .sjd.is-ready .js-fade.is-visible {
+    opacity: 1;
+    translate: 0 0;
   }
 
   /* ====================
      12. レスポンシブ
   ==================== */
 
-  /* ---------- タブレット（640px〜） ---------- */
-  @media (min-width: 640px) {
-    .p-about__list { --cols: 2; }
+  /* 画面幅ではなく「ブロックを置いた場所の幅」で切り替える（コンテナクエリ） */
+  .sjd .sjd__main { container: sjd / inline-size; }
+
+  /* ---------- 置き場所 600px〜 ---------- */
+  @container sjd (min-width: 600px) {
+    .sjd .p-about__list { --cols: 2; }
   }
 
-  /* ---------- PC（960px〜） ---------- */
+  /* ---------- 固定CTAは画面幅で判定（PCでは非表示） ---------- */
   @media (min-width: 960px) {
-    body { padding-bottom: 0; }
-    .u-pc { display: inline; }
-    .p-fixed-cta { display: none; }
-    .p-about__list { --cols: 3; }
+    .sjd { padding-bottom: 0; }
+    .sjd .p-fixed-cta { display: none; }
+  }
+
+  /* ---------- 置き場所 900px〜 ---------- */
+  @container sjd (min-width: 900px) {
+    .sjd .u-pc { display: inline; }
+    .sjd .p-about__list { --cols: 3; }
 
     /* 応募の流れ：横3列、STEP番号の高さに横の軸 */
-    .p-flow__list {
+    .sjd .p-flow__list {
       grid-template-columns: repeat(3, 1fr);
       gap: var(--sp-md);
       padding-left: 0;
     }
 
-    .p-flow__list::before {
+    .sjd .p-flow__list::before {
       top: 1rem;
       right: 0;
       bottom: auto;
@@ -648,7 +662,7 @@
     }
 
     /* STEP番号を軸の上に白い丸ラベルで配置 */
-    .p-flow__step {
+    .sjd .p-flow__step {
       align-self: center;
       margin-bottom: var(--sp-md);
       padding: 0 1.1rem;
@@ -658,353 +672,348 @@
       box-shadow: 0 0 0 1px var(--c-line);
     }
 
-    .p-flow__step b { font-size: 1.375rem; }
-    .p-flow__step::before { display: none; }
+    .sjd .p-flow__step b { font-size: 1.375rem; }
+    .sjd .p-flow__step::before { display: none; }
   }
 
   /* ---------- 動きを減らす設定 ---------- */
   @media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
+    .sjd, .sjd *, .sjd *::before, .sjd *::after { transition-duration: 0.01ms !important; }
 
-    *, *::before, *::after { transition-duration: 0.01ms !important; }
-
-    .js-fade {
+    .sjd .js-fade {
       opacity: 1 !important;
       translate: none !important;
     }
   }
-  </style>
+</style>
 
-  <!-- フェードイン（type="module" は defer と同じタイミングで実行） -->
-  <script type="module" defer>
-    const targets = document.querySelectorAll('.js-fade');
-
-    if ('IntersectionObserver' in window) {
-      const observer = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          entry.target.classList.add('is-visible');
-          observer.unobserve(entry.target);
-        });
-      }, { rootMargin: '0px 0px -10% 0px', threshold: 0.12 });
-
-      targets.forEach((el) => observer.observe(el));
-    } else {
-      targets.forEach((el) => el.classList.add('is-visible'));
-    }
-  </script>
-</head>
-
-<body>
-
-  <!-- ====================
-       SVG部品（<use href="#id"> で呼び出し）
-  ==================== -->
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-    <defs>
-      <linearGradient id="grad-brand" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0" stop-color="#5bb4e5"/>
-        <stop offset="1" stop-color="#ec5a9f"/>
-      </linearGradient>
-    </defs>
-
-    <!-- リボン -->
-    <symbol id="ribbon" viewBox="0 0 1200 400" preserveAspectRatio="none">
-      <g fill="none" stroke-linecap="round">
-        <path d="M-20 250 C260 150 520 330 820 220 S1120 60 1220 40" stroke="#f7c548" stroke-width="34"/>
-        <path d="M-20 290 C280 190 540 370 840 250 S1130 110 1220 90" stroke="#5bb4e5" stroke-width="44"/>
-        <path d="M-20 330 C300 230 560 400 860 290 S1140 160 1220 150" stroke="#ec5a9f" stroke-width="40"/>
-        <path d="M-20 360 C320 270 580 430 880 330 S1150 210 1220 210" stroke="#c9378b" stroke-width="18"/>
-        <path d="M-20 274 C270 172 530 352 830 238 S1125 88 1220 68" stroke="#fff" stroke-width="3" opacity="0.7"/>
-      </g>
-    </symbol>
-
-    <symbol id="icon-arrow" viewBox="0 0 24 24">
-      <path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-    </symbol>
-
-    <symbol id="icon-check" viewBox="0 0 24 24">
-      <path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-    </symbol>
-
-    <symbol id="icon-download" viewBox="0 0 24 24">
-      <path d="M12 4v11M7 10l5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-    </symbol>
-  </svg>
-
-
-  <main>
-
+<div class="sjd">
     <!-- ====================
-         ヒーロー
+         SVG部品（<use href="#id"> で呼び出し）
     ==================== -->
-    <section class="p-hero" aria-labelledby="hero-title">
-      <div class="l-container p-hero__inner">
-        <p class="p-hero__en js-fade">GROUP SIDE JOB</p>
-        <h1 class="p-hero__title js-fade" id="hero-title">副業でつながる<br>仲間の輪</h1>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <defs>
+        <linearGradient id="grad-brand" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#5bb4e5"/>
+          <stop offset="1" stop-color="#ec5a9f"/>
+        </linearGradient>
+      </defs>
 
-        <div class="p-hero__lead js-fade" style="--delay:.1s">
-          <p><strong>本業の経験を活かしながら、<br class="u-pc">新しい挑戦をしてみませんか？</strong></p>
-          <p>グループ会社だからこそ安心して始められる副業制度。収入アップだけでなく、スキルアップや人脈づくりにもつながります。</p>
-          <p>「少し興味がある」その気持ちだけで十分です。まずはお気軽にお問い合わせください。</p>
-        </div>
+      <!-- リボン -->
+      <symbol id="ribbon" viewBox="0 0 1200 400" preserveAspectRatio="none">
+        <g fill="none" stroke-linecap="round">
+          <path d="M-20 250 C260 150 520 330 820 220 S1120 60 1220 40" stroke="#f7c548" stroke-width="34"/>
+          <path d="M-20 290 C280 190 540 370 840 250 S1130 110 1220 90" stroke="#5bb4e5" stroke-width="44"/>
+          <path d="M-20 330 C300 230 560 400 860 290 S1140 160 1220 150" stroke="#ec5a9f" stroke-width="40"/>
+          <path d="M-20 360 C320 270 580 430 880 330 S1150 210 1220 210" stroke="#c9378b" stroke-width="18"/>
+          <path d="M-20 274 C270 172 530 352 830 238 S1125 88 1220 68" stroke="#fff" stroke-width="3" opacity="0.7"/>
+        </g>
+      </symbol>
 
-        <div class="p-hero__actions js-fade" style="--delay:.2s">
-          <!-- 求人票一覧ページへのリンク（パスは仮） -->
-          <a href="jobs/index.html" class="c-button c-button--lg">
-            各社の求人票一覧を見る
-            <svg class="c-button__icon" aria-hidden="true"><use href="#icon-arrow"/></svg>
-          </a>
-        </div>
-      </div>
+      <symbol id="icon-arrow" viewBox="0 0 24 24">
+        <path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
 
-      <!-- イラスト（リボン＋人物） -->
-      <div class="p-hero__visual" aria-hidden="true">
-        <div class="c-ribbon p-hero__ribbon">
-          <svg><use href="#ribbon"/></svg>
-        </div>
-        <!-- viewBoxを上に40広げて旗が切れないようにしている -->
-        <svg class="p-hero__people" viewBox="0 -40 1200 440" preserveAspectRatio="xMidYMax meet">
-          <g stroke-linecap="round">
-            <!-- 人物1 -->
-            <g transform="translate(150 270)">
-              <path d="M-6 0l-10 46M8 0l14 44" stroke="#26282c" stroke-width="8"/>
-              <path d="M-18-60h36l8 62h-52z" fill="#ec5a9f"/>
-              <path d="M14-52l40-14M-14-50l-20 30" stroke="#ec5a9f" stroke-width="9"/>
-              <circle cy="-76" r="15" fill="#f6d5c3"/>
-              <path d="M-15-80a15 15 0 0 1 30-2q-14-4-30 2z" fill="#26282c"/>
-            </g>
+      <symbol id="icon-check" viewBox="0 0 24 24">
+        <path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
 
-            <!-- 人物2 -->
-            <g transform="translate(330 215) rotate(-6)">
-              <path d="M-8 0l-20 30M8 0l24 22" stroke="#2f8fcf" stroke-width="8"/>
-              <path d="M-16-56h32l6 58h-44z" fill="#f7c548"/>
-              <path d="M-14-50l-26-30M14-50l28-30" stroke="#f7c548" stroke-width="9"/>
-              <circle cy="-72" r="14" fill="#f6d5c3"/>
-              <path d="M-14-76a14 14 0 0 1 28 0l-4-6-10 4-10-4z" fill="#26282c"/>
-            </g>
-
-            <!-- 人物3 -->
-            <g transform="translate(520 245) rotate(8)">
-              <path d="M-6 0l-24 34M6 0l18 40" stroke="#26282c" stroke-width="8"/>
-              <path d="M-16-56h32l6 58h-44z" fill="#5bb4e5"/>
-              <path d="M-14-48l-30 10M14-50l26-20" stroke="#5bb4e5" stroke-width="9"/>
-              <circle cy="-72" r="14" fill="#f6d5c3"/>
-              <path d="M-14-74a14 14 0 0 1 28-2q4 10-2 14q-2-12-26-12z" fill="#c9378b"/>
-            </g>
-
-            <!-- 人物4 -->
-            <g transform="translate(720 205) rotate(-4)">
-              <path d="M-6 0l-8 44M8 0l18 38" stroke="#c9378b" stroke-width="8"/>
-              <path d="M-17-58h34l7 60h-48z" fill="#f39a4a"/>
-              <path d="M-14-50l-24 26M14-52l18-40" stroke="#f39a4a" stroke-width="9"/>
-              <circle cy="-74" r="14" fill="#f6d5c3"/>
-              <path d="M-14-78a14 14 0 0 1 28 0z" fill="#26282c"/>
-            </g>
-
-            <!-- 人物5（旗） -->
-            <g transform="translate(960 150) rotate(-10)">
-              <path d="M28-150v150" stroke="#26282c" stroke-width="5"/>
-              <path d="M30-150q40 6 70-4q-8 26 2 48q-34 10-72 2z" fill="#fff" stroke="#26282c" stroke-width="3"/>
-              <rect x="48" y="-136" width="22" height="22" rx="6" fill="none" stroke="url(#grad-brand)" stroke-width="5"/>
-              <path d="M-6 0l-22 30M8 0l22 32" stroke="#2f8fcf" stroke-width="8"/>
-              <path d="M-17-58h34l7 60h-48z" fill="#ec5a9f"/>
-              <path d="M14-50l14-50M-14-50l-28 10" stroke="#ec5a9f" stroke-width="9"/>
-              <circle cy="-74" r="14" fill="#f6d5c3"/>
-              <path d="M-14-76a14 14 0 0 1 28 0l-6-4-8 4-8-4z" fill="#26282c"/>
-            </g>
-          </g>
-
-          <!-- 紙吹雪 -->
-          <g opacity="0.85">
-            <circle cx="250" cy="120" r="4" fill="#c9378b"/>
-            <circle cx="420" cy="80" r="6" fill="#f7c548"/>
-            <circle cx="860" cy="60" r="5" fill="#5bb4e5"/>
-            <rect x="620" y="70" width="12" height="5" rx="2" fill="#ec5a9f" transform="rotate(30 626 72)"/>
-            <rect x="1080" y="110" width="12" height="5" rx="2" fill="#f7c548" transform="rotate(-20 1086 112)"/>
-          </g>
-        </svg>
-      </div>
-    </section>
+      <symbol id="icon-download" viewBox="0 0 24 24">
+        <path d="M12 4v11M7 10l5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+    </svg>
 
 
-    <!-- ====================
-         01 グループ内副業とは
-    ==================== -->
-    <section class="l-section" id="about" aria-labelledby="about-title">
-      <div class="l-container">
-        <div class="c-panel">
-          <h2 class="c-banner js-fade" id="about-title">
-            <span class="c-banner__num">01</span>
-            <span class="c-banner__title">グループ内副業とは？</span>
-          </h2>
+    <div class="sjd__main">
 
-          <div class="c-text js-fade">
-            <p>グループ内副業とは、<strong>現在所属している会社での仕事を続けながら、グループ内の別の会社の業務にも携わる働き方</strong>です。<br>
-            自分の経験やスキルを活かしたり、新しい仕事に挑戦したりすることで、スキルアップや収入アップ、自身の可能性を広げることを目的としています。</p>
+      <!-- ====================
+           ヒーロー
+      ==================== -->
+      <section class="p-hero" aria-labelledby="hero-title">
+        <div class="l-container p-hero__inner">
+          <p class="p-hero__en js-fade">GROUP SIDE JOB</p>
+          <h1 class="p-hero__title js-fade" id="hero-title">副業でつながる<br>仲間の輪</h1>
+
+          <div class="p-hero__lead js-fade" style="--delay:.1s">
+            <p><strong>本業の経験を活かしながら、<br class="u-pc">新しい挑戦をしてみませんか？</strong></p>
+            <p>グループ会社だからこそ安心して始められる副業制度。収入アップだけでなく、スキルアップや人脈づくりにもつながります。</p>
+            <p>「少し興味がある」その気持ちだけで十分です。まずはお気軽にお問い合わせください。</p>
           </div>
 
-          <div class="p-about__worry js-fade">
-            <p class="p-about__voice">「副業には興味がある。でも、知らない会社は不安…」</p>
-            <p class="p-about__answer">そんな方におすすめなのが<em>グループ内副業</em>です。</p>
+          <div class="p-hero__actions js-fade" style="--delay:.2s">
+            <!-- 求人票一覧ページへのリンク（パスは仮） -->
+            <a href="jobs/index.html" class="c-button c-button--lg">
+              各社の求人票一覧を見る
+              <svg class="c-button__icon" aria-hidden="true"><use href="#icon-arrow"/></svg>
+            </a>
           </div>
-
-          <ul class="p-about__list">
-            <li class="js-fade">
-              <div class="c-card c-card--hover p-about__item">
-                <span class="p-about__check"><svg aria-hidden="true"><use href="#icon-check"/></svg></span>
-                グループ会社だから<br>安心して始められる
-              </div>
-            </li>
-            <li class="js-fade" style="--delay:.08s">
-              <div class="c-card c-card--hover p-about__item">
-                <span class="p-about__check"><svg aria-hidden="true"><use href="#icon-check"/></svg></span>
-                本業では得られない<br>経験やスキルが身につく
-              </div>
-            </li>
-            <li class="js-fade" style="--delay:.16s">
-              <div class="c-card c-card--hover p-about__item">
-                <span class="p-about__check"><svg aria-hidden="true"><use href="#icon-check"/></svg></span>
-                グループ内の<br>人脈が広がる
-              </div>
-            </li>
-            <li class="js-fade" style="--delay:.24s">
-              <div class="c-card c-card--hover p-about__item">
-                <span class="p-about__check"><svg aria-hidden="true"><use href="#icon-check"/></svg></span>
-                将来のキャリアの<br>可能性が広がる
-              </div>
-            </li>
-            <li class="js-fade" style="--delay:.32s">
-              <div class="c-card c-card--hover p-about__item">
-                <span class="p-about__check"><svg aria-hidden="true"><use href="#icon-check"/></svg></span>
-                もちろん<br>収入アップにもつながる
-              </div>
-            </li>
-          </ul>
-
-          <p class="p-about__closing js-fade">今の仕事を続けながら、<br class="u-pc">新しい経験をプラスしてみませんか？</p>
         </div>
-      </div>
-    </section>
 
-
-    <!-- ====================
-         02 応募の流れ
-    ==================== -->
-    <section class="l-section" id="flow" aria-labelledby="flow-title">
-      <div class="l-container">
-        <div class="c-panel">
-          <h2 class="c-banner js-fade" id="flow-title">
-            <span class="c-banner__num">02</span>
-            <span class="c-banner__title">応募の流れ</span>
-          </h2>
-
-          <ol class="p-flow__list">
-            <li class="p-flow__item js-fade">
-              <p class="p-flow__step">STEP<b>1</b></p>
-              <div class="c-card p-flow__card">
-                <h3 class="c-card__title">興味のある求人を探す</h3>
-                <p class="c-card__text">各社の求人内容や応募資格を確認し、条件に合う求人を決めてください。</p>
-                <!-- 求人票一覧ページ（パスは仮） -->
-                <a href="jobs/index.html" class="c-button c-button--outline">
-                  求人票一覧
-                  <svg class="c-button__icon" aria-hidden="true"><use href="#icon-arrow"/></svg>
-                </a>
-              </div>
-            </li>
-
-            <li class="p-flow__item js-fade" style="--delay:.1s">
-              <p class="p-flow__step">STEP<b>2</b></p>
-              <div class="c-card p-flow__card">
-                <h3 class="c-card__title">副業申請書を提出する</h3>
-                <p class="c-card__text">下記フォーマットに従って、働いている自社へ申請してください。</p>
-                <!-- 副業申請書ファイル（パスは仮） -->
-                <a href="files/side-job-application.pdf" class="c-button c-button--outline" download>
-                  副業申請書のダウンロード
-                  <svg class="c-button__icon" aria-hidden="true"><use href="#icon-download"/></svg>
-                </a>
-              </div>
-            </li>
-
-            <li class="p-flow__item js-fade" style="--delay:.2s">
-              <p class="p-flow__step">STEP<b>3</b></p>
-              <div class="c-card p-flow__card">
-                <h3 class="c-card__title">応募する</h3>
-                <p class="c-card__text">応募フォームから応募して、各社担当者からの連絡をお待ちください。</p>
-                <!-- 応募フォーム（パスは仮） -->
-                <a href="entry/index.html" class="c-button c-button--outline">
-                  応募フォーム
-                  <svg class="c-button__icon" aria-hidden="true"><use href="#icon-arrow"/></svg>
-                </a>
-              </div>
-            </li>
-          </ol>
-        </div>
-      </div>
-    </section>
-
-
-    <!-- ====================
-         各社の求人票一覧への導線
-    ==================== -->
-    <section class="l-section" id="jobs" aria-labelledby="jobs-title">
-      <div class="l-container l-container--narrow">
-        <div class="p-cta__box js-fade">
-          <p class="p-cta__en">JOB LIST</p>
-          <h2 class="p-cta__title" id="jobs-title">各社の求人票一覧</h2>
-          <p class="p-cta__text">業務内容や応募資格は、各社の求人票でご確認いただけます。</p>
-          <a href="jobs/index.html" class="c-button c-button--lg">
-            求人票一覧を見る
-            <svg class="c-button__icon" aria-hidden="true"><use href="#icon-arrow"/></svg>
-          </a>
-          <div class="c-ribbon p-cta__ribbon" aria-hidden="true">
+        <!-- イラスト（リボン＋人物） -->
+        <div class="p-hero__visual" aria-hidden="true">
+          <div class="c-ribbon p-hero__ribbon">
             <svg><use href="#ribbon"/></svg>
           </div>
+          <!-- viewBoxを上に40広げて旗が切れないようにしている -->
+          <svg class="p-hero__people" viewBox="0 -40 1200 440" preserveAspectRatio="xMidYMax meet">
+            <g stroke-linecap="round">
+              <!-- 人物1 -->
+              <g transform="translate(150 270)">
+                <path d="M-6 0l-10 46M8 0l14 44" stroke="#26282c" stroke-width="8"/>
+                <path d="M-18-60h36l8 62h-52z" fill="#ec5a9f"/>
+                <path d="M14-52l40-14M-14-50l-20 30" stroke="#ec5a9f" stroke-width="9"/>
+                <circle cy="-76" r="15" fill="#f6d5c3"/>
+                <path d="M-15-80a15 15 0 0 1 30-2q-14-4-30 2z" fill="#26282c"/>
+              </g>
+
+              <!-- 人物2 -->
+              <g transform="translate(330 215) rotate(-6)">
+                <path d="M-8 0l-20 30M8 0l24 22" stroke="#2f8fcf" stroke-width="8"/>
+                <path d="M-16-56h32l6 58h-44z" fill="#f7c548"/>
+                <path d="M-14-50l-26-30M14-50l28-30" stroke="#f7c548" stroke-width="9"/>
+                <circle cy="-72" r="14" fill="#f6d5c3"/>
+                <path d="M-14-76a14 14 0 0 1 28 0l-4-6-10 4-10-4z" fill="#26282c"/>
+              </g>
+
+              <!-- 人物3 -->
+              <g transform="translate(520 245) rotate(8)">
+                <path d="M-6 0l-24 34M6 0l18 40" stroke="#26282c" stroke-width="8"/>
+                <path d="M-16-56h32l6 58h-44z" fill="#5bb4e5"/>
+                <path d="M-14-48l-30 10M14-50l26-20" stroke="#5bb4e5" stroke-width="9"/>
+                <circle cy="-72" r="14" fill="#f6d5c3"/>
+                <path d="M-14-74a14 14 0 0 1 28-2q4 10-2 14q-2-12-26-12z" fill="#c9378b"/>
+              </g>
+
+              <!-- 人物4 -->
+              <g transform="translate(720 205) rotate(-4)">
+                <path d="M-6 0l-8 44M8 0l18 38" stroke="#c9378b" stroke-width="8"/>
+                <path d="M-17-58h34l7 60h-48z" fill="#f39a4a"/>
+                <path d="M-14-50l-24 26M14-52l18-40" stroke="#f39a4a" stroke-width="9"/>
+                <circle cy="-74" r="14" fill="#f6d5c3"/>
+                <path d="M-14-78a14 14 0 0 1 28 0z" fill="#26282c"/>
+              </g>
+
+              <!-- 人物5（旗） -->
+              <g transform="translate(960 150) rotate(-10)">
+                <path d="M28-150v150" stroke="#26282c" stroke-width="5"/>
+                <path d="M30-150q40 6 70-4q-8 26 2 48q-34 10-72 2z" fill="#fff" stroke="#26282c" stroke-width="3"/>
+                <rect x="48" y="-136" width="22" height="22" rx="6" fill="none" stroke="url(#grad-brand)" stroke-width="5"/>
+                <path d="M-6 0l-22 30M8 0l22 32" stroke="#2f8fcf" stroke-width="8"/>
+                <path d="M-17-58h34l7 60h-48z" fill="#ec5a9f"/>
+                <path d="M14-50l14-50M-14-50l-28 10" stroke="#ec5a9f" stroke-width="9"/>
+                <circle cy="-74" r="14" fill="#f6d5c3"/>
+                <path d="M-14-76a14 14 0 0 1 28 0l-6-4-8 4-8-4z" fill="#26282c"/>
+              </g>
+            </g>
+
+            <!-- 紙吹雪 -->
+            <g opacity="0.85">
+              <circle cx="250" cy="120" r="4" fill="#c9378b"/>
+              <circle cx="420" cy="80" r="6" fill="#f7c548"/>
+              <circle cx="860" cy="60" r="5" fill="#5bb4e5"/>
+              <rect x="620" y="70" width="12" height="5" rx="2" fill="#ec5a9f" transform="rotate(30 626 72)"/>
+              <rect x="1080" y="110" width="12" height="5" rx="2" fill="#f7c548" transform="rotate(-20 1086 112)"/>
+            </g>
+          </svg>
         </div>
-      </div>
-    </section>
+      </section>
+
+
+      <!-- ====================
+           01 グループ内副業とは
+      ==================== -->
+      <section class="l-section" id="about" aria-labelledby="about-title">
+        <div class="l-container">
+          <div class="c-panel">
+            <h2 class="c-banner js-fade" id="about-title">
+              <span class="c-banner__num">01</span>
+              <span class="c-banner__title">グループ内副業とは？</span>
+            </h2>
+
+            <div class="c-text js-fade">
+              <p>グループ内副業とは、<strong>現在所属している会社での仕事を続けながら、グループ内の別の会社の業務にも携わる働き方</strong>です。<br>
+              自分の経験やスキルを活かしたり、新しい仕事に挑戦したりすることで、スキルアップや収入アップ、自身の可能性を広げることを目的としています。</p>
+            </div>
+
+            <div class="p-about__worry js-fade">
+              <p class="p-about__voice">「副業には興味がある。でも、知らない会社は不安…」</p>
+              <p class="p-about__answer">そんな方におすすめなのが<em>グループ内副業</em>です。</p>
+            </div>
+
+            <ul class="p-about__list">
+              <li class="js-fade">
+                <div class="c-card c-card--hover p-about__item">
+                  <span class="p-about__check"><svg aria-hidden="true"><use href="#icon-check"/></svg></span>
+                  グループ会社だから<br>安心して始められる
+                </div>
+              </li>
+              <li class="js-fade" style="--delay:.08s">
+                <div class="c-card c-card--hover p-about__item">
+                  <span class="p-about__check"><svg aria-hidden="true"><use href="#icon-check"/></svg></span>
+                  本業では得られない<br>経験やスキルが身につく
+                </div>
+              </li>
+              <li class="js-fade" style="--delay:.16s">
+                <div class="c-card c-card--hover p-about__item">
+                  <span class="p-about__check"><svg aria-hidden="true"><use href="#icon-check"/></svg></span>
+                  グループ内の<br>人脈が広がる
+                </div>
+              </li>
+              <li class="js-fade" style="--delay:.24s">
+                <div class="c-card c-card--hover p-about__item">
+                  <span class="p-about__check"><svg aria-hidden="true"><use href="#icon-check"/></svg></span>
+                  将来のキャリアの<br>可能性が広がる
+                </div>
+              </li>
+              <li class="js-fade" style="--delay:.32s">
+                <div class="c-card c-card--hover p-about__item">
+                  <span class="p-about__check"><svg aria-hidden="true"><use href="#icon-check"/></svg></span>
+                  もちろん<br>収入アップにもつながる
+                </div>
+              </li>
+            </ul>
+
+            <p class="p-about__closing js-fade">今の仕事を続けながら、<br class="u-pc">新しい経験をプラスしてみませんか？</p>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- ====================
+           02 応募の流れ
+      ==================== -->
+      <section class="l-section" id="flow" aria-labelledby="flow-title">
+        <div class="l-container">
+          <div class="c-panel">
+            <h2 class="c-banner js-fade" id="flow-title">
+              <span class="c-banner__num">02</span>
+              <span class="c-banner__title">応募の流れ</span>
+            </h2>
+
+            <ol class="p-flow__list">
+              <li class="p-flow__item js-fade">
+                <p class="p-flow__step">STEP<b>1</b></p>
+                <div class="c-card p-flow__card">
+                  <h3 class="c-card__title">興味のある求人を探す</h3>
+                  <p class="c-card__text">各社の求人内容や応募資格を確認し、条件に合う求人を決めてください。</p>
+                  <!-- 求人票一覧ページ（パスは仮） -->
+                  <a href="jobs/index.html" class="c-button c-button--outline">
+                    求人票一覧
+                    <svg class="c-button__icon" aria-hidden="true"><use href="#icon-arrow"/></svg>
+                  </a>
+                </div>
+              </li>
+
+              <li class="p-flow__item js-fade" style="--delay:.1s">
+                <p class="p-flow__step">STEP<b>2</b></p>
+                <div class="c-card p-flow__card">
+                  <h3 class="c-card__title">副業申請書を提出する</h3>
+                  <p class="c-card__text">下記フォーマットに従って、働いている自社へ申請してください。</p>
+                  <!-- 副業申請書ファイル（パスは仮） -->
+                  <a href="files/side-job-application.pdf" class="c-button c-button--outline" download>
+                    副業申請書のダウンロード
+                    <svg class="c-button__icon" aria-hidden="true"><use href="#icon-download"/></svg>
+                  </a>
+                </div>
+              </li>
+
+              <li class="p-flow__item js-fade" style="--delay:.2s">
+                <p class="p-flow__step">STEP<b>3</b></p>
+                <div class="c-card p-flow__card">
+                  <h3 class="c-card__title">応募する</h3>
+                  <p class="c-card__text">応募フォームから応募して、各社担当者からの連絡をお待ちください。</p>
+                  <!-- 応募フォーム（パスは仮） -->
+                  <a href="entry/index.html" class="c-button c-button--outline">
+                    応募フォーム
+                    <svg class="c-button__icon" aria-hidden="true"><use href="#icon-arrow"/></svg>
+                  </a>
+                </div>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- ====================
+           各社の求人票一覧への導線
+      ==================== -->
+      <section class="l-section" id="jobs" aria-labelledby="jobs-title">
+        <div class="l-container l-container--narrow">
+          <div class="p-cta__box js-fade">
+            <p class="p-cta__en">JOB LIST</p>
+            <h2 class="p-cta__title" id="jobs-title">各社の求人票一覧</h2>
+            <p class="p-cta__text">業務内容や応募資格は、各社の求人票でご確認いただけます。</p>
+            <a href="jobs/index.html" class="c-button c-button--lg">
+              求人票一覧を見る
+              <svg class="c-button__icon" aria-hidden="true"><use href="#icon-arrow"/></svg>
+            </a>
+            <div class="c-ribbon p-cta__ribbon" aria-hidden="true">
+              <svg><use href="#ribbon"/></svg>
+            </div>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- ====================
+           03 注意事項
+      ==================== -->
+      <section class="l-section" id="notes" aria-labelledby="notes-title">
+        <div class="l-container">
+          <div class="c-panel">
+            <h2 class="c-banner js-fade" id="notes-title">
+              <span class="c-banner__num">03</span>
+              <span class="c-banner__title">注意事項</span>
+            </h2>
+
+            <div class="p-notes__box js-fade">
+              <h3 class="p-notes__title">応募に関する注意事項</h3>
+              <ul class="p-notes__list">
+                <li>応募にあたっては、所属会社の副業・兼業規程をご確認ください。</li>
+                <li>副業を行う場合は、所属会社で必要な承認手続きを完了していただくことが応募条件となります。</li>
+                <li>本業に支障が生じない範囲での勤務を前提とします。</li>
+                <li>勤務日、勤務時間、業務内容については面談のうえ決定します。</li>
+                <li>業務上知り得た情報については、秘密保持義務を遵守していただきます。</li>
+                <li>グループ内副業であっても、業務上取得した個人情報や機密情報を所属会社へ共有することは禁止します。</li>
+                <li>応募者多数の場合は、経験やスキル等を考慮のうえ選考を行う場合があります。</li>
+                <li>労働条件、報酬、契約形態等の詳細は面談時にご説明します。</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
 
 
     <!-- ====================
-         03 注意事項
+         SP固定CTA（PCでは非表示）
     ==================== -->
-    <section class="l-section" id="notes" aria-labelledby="notes-title">
-      <div class="l-container">
-        <div class="c-panel">
-          <h2 class="c-banner js-fade" id="notes-title">
-            <span class="c-banner__num">03</span>
-            <span class="c-banner__title">注意事項</span>
-          </h2>
+    <div class="p-fixed-cta">
+      <a href="jobs/index.html" class="c-button c-button--block">
+        各社の求人票一覧を見る
+        <svg class="c-button__icon" aria-hidden="true"><use href="#icon-arrow"/></svg>
+      </a>
+    </div>
+</div>
 
-          <div class="p-notes__box js-fade">
-            <h3 class="p-notes__title">応募に関する注意事項</h3>
-            <ul class="p-notes__list">
-              <li>応募にあたっては、所属会社の副業・兼業規程をご確認ください。</li>
-              <li>副業を行う場合は、所属会社で必要な承認手続きを完了していただくことが応募条件となります。</li>
-              <li>本業に支障が生じない範囲での勤務を前提とします。</li>
-              <li>勤務日、勤務時間、業務内容については面談のうえ決定します。</li>
-              <li>業務上知り得た情報については、秘密保持義務を遵守していただきます。</li>
-              <li>グループ内副業であっても、業務上取得した個人情報や機密情報を所属会社へ共有することは禁止します。</li>
-              <li>応募者多数の場合は、経験やスキル等を考慮のうえ選考を行う場合があります。</li>
-              <li>労働条件、報酬、契約形態等の詳細は面談時にご説明します。</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
+<!-- フェードイン：動いたときだけ .is-ready を付けて隠す（type="module" は defer と同じタイミングで実行） -->
+<script type="module" defer>
+  const root = document.querySelector('.sjd');
+  const targets = root ? root.querySelectorAll('.js-fade') : [];
 
-  </main>
+  if (root && 'IntersectionObserver' in window) {
+    root.classList.add('is-ready');
 
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('is-visible');
+        observer.unobserve(entry.target);
+      });
+    }, { rootMargin: '0px 0px -10% 0px', threshold: 0.12 });
 
-  <!-- ====================
-       SP固定CTA（PCでは非表示）
-  ==================== -->
-  <div class="p-fixed-cta">
-    <a href="jobs/index.html" class="c-button c-button--block">
-      各社の求人票一覧を見る
-      <svg class="c-button__icon" aria-hidden="true"><use href="#icon-arrow"/></svg>
-    </a>
-  </div>
-
-</body>
-</html>
+    targets.forEach((el) => observer.observe(el));
+  }
+</script>
