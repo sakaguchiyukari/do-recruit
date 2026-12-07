@@ -636,6 +636,11 @@
     .sjd .p-about__list { --cols: 2; }
   }
 
+  /* ---------- SP：01以降のカードは外側の余白なし ---------- */
+  @media (max-width: 639px) {
+    .sjd .l-section > .l-container { width: 100%; }
+  }
+
   /* ---------- 固定CTAは画面幅で判定（PCでは非表示） ---------- */
   @media (min-width: 960px) {
     .sjd { padding-bottom: 0; }
@@ -644,6 +649,16 @@
 
   /* ---------- 置き場所 900px〜 ---------- */
   @container sjd (min-width: 900px) {
+    /* 横並び時：カード内の余白を詰め、ボタンを1行に収める */
+    .sjd .p-flow__card { padding-inline: var(--sp-sm); }
+
+    .sjd .p-flow__card .c-button {
+      gap: 0.4em;
+      padding-inline: 0.9em;
+      letter-spacing: 0;
+      white-space: nowrap;
+    }
+
     .sjd .u-pc { display: inline; }
     .sjd .p-about__list { --cols: 3; }
 
@@ -935,7 +950,7 @@
                   <p class="c-card__text">下記フォーマットに従って、働いている自社へ申請してください。</p>
                   <!-- 副業申請書ファイル（パスは仮） -->
                   <a href="files/side-job-application.pdf" class="c-button c-button--outline" download>
-                    副業申請書のダウンロード
+                    申請書ダウンロード
                     <svg class="c-button__icon" aria-hidden="true"><use href="#icon-download"/></svg>
                   </a>
                 </div>
